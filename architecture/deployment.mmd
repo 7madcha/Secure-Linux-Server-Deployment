@@ -1,0 +1,27 @@
+%% Reconstructed diagram, not an actual system discovery result.
+%% Infrastructure identifiers anonymized for privacy.
+flowchart TB
+    subgraph Client[Windows laboratory client]
+        SSH[SSH client - ADMIN_USER]
+        Browser[Browser]
+        CA[Private CA - documented signing workflow]
+    end
+    subgraph VM[VMware NAT - Ubuntu HOSTNAME]
+        F[UFW - initial policy observed]
+        S[SSH - accepted public key observed]
+        N[Nginx - redirect observed]
+        subgraph Docker[Documented Compose bridge]
+            W[Django and Gunicorn]
+            D[PostgreSQL]
+        end
+        B[Documented local backup directory]
+    end
+    SSH -->|TCP 22| F
+    Browser -->|TCP 80 and 443| F
+    F --> S
+    F --> N
+    N -. Local HTTP 8000 documented .-> W
+    W -. Internal TCP 5432 documented .-> D
+    D -. Logical dump documented .-> B
+    W -. Media archive documented .-> B
+    CA -. Signed certificate documented .-> N

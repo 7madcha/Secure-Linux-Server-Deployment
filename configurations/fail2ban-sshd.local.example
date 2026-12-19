@@ -1,0 +1,9 @@
+# RECONSTRUCTED from documented CP09.2, not a recovered loaded jail.
+[sshd]
+enabled = true
+port = ssh
+backend = systemd
+maxretry = 3
+findtime = 600
+bantime = 300
+# No action backend is asserted: inspect the installed package and effective jail.

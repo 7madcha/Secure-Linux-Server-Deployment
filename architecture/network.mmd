@@ -1,0 +1,17 @@
+%% Reconstructed from narrative and five-port scan; not a live topology export.
+%% Literal public/private IP addresses excluded for privacy.
+flowchart LR
+    C[CLIENT_IP - Windows lab host]
+    subgraph NAT[VMware NAT network]
+      H[SERVER_IP - Ubuntu VM]
+      N[Nginx 80 and 443]
+      L[LOOPBACK_IP port 8000 - documented binding]
+      W[WEB_CONTAINER_IP - web]
+      D[DB_CONTAINER_IP - PostgreSQL 5432]
+    end
+    C -->|22 open in scan| H
+    C -->|80 and 443 open in scan| N
+    N -. Documented HTTP upstream .-> L
+    L -. Documented port mapping .-> W
+    W -. Documented Compose service DNS .-> D
+    C -. 8000 and 5432 filtered from this vantage .-> H

@@ -1,0 +1,37 @@
+# RECONSTRUCTED topology example, not the original application Compose file.
+# Infrastructure identifiers anonymized. No proprietary application source included.
+# Supply private variables and an authorized lab web image before local validation.
+services:
+  web:
+    image: "${LAB_WEB_IMAGE:?supply an authorized lab image}"
+    env_file:
+      - .env
+    ports:
+      - "${LOOPBACK_IP:?set the host loopback address privately}:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - private-media:/data/media
+      - database-backups:/data/backups
+    restart: unless-stopped
+    # Original web healthcheck/startup command was not supplied; no result invented.
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: "${DB_NAME:?set privately}"
+      POSTGRES_USER: "${DB_USER:?set privately}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?set privately}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    # No database ports are published in this illustrative topology.
+volumes:
+  postgres-data:
+  private-media:
+  database-backups:

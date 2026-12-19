@@ -1,0 +1,23 @@
+# RECONSTRUCTED EXAMPLE from documented CP07.6; not a recovered live file.
+# Infrastructure identifiers anonymized for privacy; substitute placeholders.
+server {
+    listen 80;
+    server_name <SERVER_IP>;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name <SERVER_IP>;
+    ssl_certificate /etc/nginx/tls/server.crt;
+    ssl_certificate_key /etc/nginx/tls/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    location / {
+        proxy_pass http://<LOOPBACK_IP>:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+# Check global/default-server TLS policy and reject unintended hosts separately.
+# A syntax check does not prove live certificate trust or application reachability.

@@ -1,0 +1,9 @@
+# RECONSTRUCTED from the documented CP04/CP06.8.3 baseline.
+# Not recovered or verified against a running server.
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+# The extra forwarding/X11/logging controls studied in CP09 were not applied.
+# Validate syntax, precedence and connection-specific Match behavior before use.

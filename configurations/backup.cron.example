@@ -1,0 +1,8 @@
+# RECONSTRUCTED root crontab example; not a recovered active crontab.
+# Owner confirmed saving this schedule. Independent capture is absent.
+# Paths are fictional; adapt privately and install/review the script first.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PROJECT_PATH="<PROJECT_PATH>"
+0 2 */3 * * /usr/local/sbin/lab-backup >> /var/log/lab-backup.log 2>&1
+# 02:00 on matching days of month, not an exact rolling 72-hour interval.

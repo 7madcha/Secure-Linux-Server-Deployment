@@ -1,0 +1,72 @@
+# Secrets and authentication material
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_*
+authorized_keys
+known_hosts
+*.pub
+# Original certificate/identity material is unnecessary for this portfolio
+*.crt
+*.cer
+*.csr
+*.srl
+# Databases, backups and private application files
+*.dump
+*.sql
+*.sqlite*
+*.db
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.gpg
+backups/
+.backups/
+private-media/
+media/
+# Original documents/raw evidence need independent review
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.log
+*.har
+# Editor, OS and Python artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+~$*
+# Deliberately keep reviewed text examples and editable Mermaid source
+
+# Explicit allowlist: only these reviewed, permanently redacted copies.
+!screenshots/CP01_01_VM_Resources.png
+!screenshots/CP01_02_Storage_Layout.png
+!screenshots/CP03_01_SSH_Socket_Activation.png
+!screenshots/CP03_02_SSH_Listener.png
+!screenshots/CP01_03_OS_And_Resources.png
+!screenshots/CP02_02_Netplan_Accepted.png
+!screenshots/CP03_03_SSH_Running.png
+!screenshots/CP03_04_Remote_Login.png
+!screenshots/CP05_01_UFW_Default_Policy.png
+!screenshots/CP06_01_Nginx_Service.png
+!screenshots/CP07_01_Wrong_TLS_Port.png
+!screenshots/CP07_02_Schannel_Error.png
+!screenshots/CP07_03_TLS_Proxy_Config.png
+!screenshots/CP07_04_HTTP_Redirect.png
+!screenshots/CP09_02_SSH_And_UFW_Logs.png
+!screenshots/CP09_04_SSH_Timeout.png
+!screenshots/CP09_05_Fail2ban_Ban_State.png
+!screenshots/CP10_01_Targeted_Nmap_Scan.png

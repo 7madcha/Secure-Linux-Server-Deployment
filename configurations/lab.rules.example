@@ -1,0 +1,6 @@
+# RECONSTRUCTED from CP09.6; not recovered active rules.
+# /srv/lab-app is a fictional lab path; replace privately.
+-w /etc/ssh/ -p wa -k ssh_config
+-w /etc/nginx/ -p wa -k nginx_config
+-w /srv/lab-app/.env -p wa -k app_config
+# These legacy watches record operations; they do not prevent modifications.
